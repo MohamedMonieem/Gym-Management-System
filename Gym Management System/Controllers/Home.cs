@@ -4,7 +4,7 @@ using System.Diagnostics;
 
 namespace Gym_Management_System.Controllers
 {
-    public class HomeController : Controller
+    public class Home : Controller
     {
         public IActionResult Index()
         {

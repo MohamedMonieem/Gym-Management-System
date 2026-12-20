@@ -19,7 +19,7 @@ namespace Gym_Management_System.Configuration
             builder.ToTable(c => 
             {
                 c.HasCheckConstraint("Phone_Format",
-                    "LEN(Phone=11 And (Phone LIKE'010%' OR Phone LIKE'011%' OR Phone LIKE'015%') ) ");
+                    "LEN(Phone)=11 And (Phone LIKE'010%' OR Phone LIKE'011%' OR Phone LIKE'015%')  ");
             });
            
             //builder.ToTable(c =>

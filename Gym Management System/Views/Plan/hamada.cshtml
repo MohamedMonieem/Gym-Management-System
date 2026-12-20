@@ -1,0 +1,19 @@
+﻿@addTagHelper *,Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    string PageTitle = "Route Academy";
+    int Age = 20;
+
+}
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <tittle>@PageTitle</tittle>
+    </head>
+    <body>
+        <dev>Age=@Age</dev>
+
+    <a asp-controller="Home" asp-action="Index">GO Home ana hamada</a>
+    </body>
+</html>

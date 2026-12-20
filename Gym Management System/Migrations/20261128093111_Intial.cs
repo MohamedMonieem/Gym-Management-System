@@ -33,7 +33,7 @@ namespace Gym_Management_System.Migrations
                 {
                     table.PrimaryKey("PK_Members", x => x.Id);
                     table.CheckConstraint("Email_Format", "Email LIKE '_%@_%._%' ");
-                    table.CheckConstraint("Phone_Format", "LEN(Phone=11 And (Phone LIKE'010%' OR Phone LIKE'011%' OR Phone LIKE'015%') ) ");
+                    table.CheckConstraint("Phone_Format", "LEN(Phone)=11 And (Phone LIKE'010%' OR Phone LIKE'011%' OR Phone LIKE'015%')  ");
                 });
 
             migrationBuilder.CreateTable(
@@ -53,7 +53,7 @@ namespace Gym_Management_System.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Plans", x => x.Id);
-                    table.CheckConstraint("PlanDurationCheck", "Duration between 1 and 365");
+                    table.CheckConstraint("PlanDurationCheck", "DurationDate between 1 and 365");
                 });
 
             migrationBuilder.CreateTable(
@@ -79,7 +79,7 @@ namespace Gym_Management_System.Migrations
                 {
                     table.PrimaryKey("PK_Trainers", x => x.Id);
                     table.CheckConstraint("Email_Format1", "Email LIKE '_%@_%._%' ");
-                    table.CheckConstraint("Phone_Format1", "LEN(Phone=11 And (Phone LIKE'010%' OR Phone LIKE'011%' OR Phone LIKE'015%') ) ");
+                    table.CheckConstraint("Phone_Format1", "LEN(Phone)=11 And (Phone LIKE'010%' OR Phone LIKE'011%' OR Phone LIKE'015%')  ");
                 });
 
             migrationBuilder.CreateTable(

@@ -1,19 +1,31 @@
 ﻿using Gym_Management_System.Entites;
+using Gym_Management_System.Entites.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
 namespace Gym_Management_System.DB_Context
 {
-    public class GymDbContext : DbContext
+    //public class GymDbContext : DbContext
+    public class GymDbContext : IdentityDbContext<ApplicationUser>
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)   // ctor
         {
-            optionsBuilder.UseSqlServer("Server=.;DataBase=GymDb;Trusted_Connection=true;TrustServerCertificate=true");
+            
         }
+
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=.;DataBase=GymDb;Trusted_Connection=true;TrustServerCertificate=true");
+        //}
+
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+            //modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+            // after using identity module it will be :
+            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly()); base .OnModelCreating(modelBuilder);
         }
 
 

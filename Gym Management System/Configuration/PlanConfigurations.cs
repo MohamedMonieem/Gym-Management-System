@@ -13,7 +13,7 @@ namespace Gym_Management_System.Configuration
             builder.ToTable(T =>
 
             {
-                T.HasCheckConstraint("PlanDurationCheck", "Duration between 1 and 365");
+                T.HasCheckConstraint("PlanDurationCheck", "DurationDate between 1 and 365");
              });
         }
     }
